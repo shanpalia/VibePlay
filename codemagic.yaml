@@ -9,9 +9,15 @@ workflows:
         - paliaapk-release
 
     scripts:
-      - name: Check Gradle installation
+      - name: Install Gradle
         script: |
-          gradle --version
+          brew install gradle
+      - name: Verify Android signing variables
+        script: |
+          test -n "$CM_KEYSTORE_PATH"
+          test -n "$CM_KEYSTORE_PASSWORD"
+          test -n "$CM_KEY_ALIAS"
+          test -n "$CM_KEY_PASSWORD"
       - name: Build signed release APK
         script: |
           gradle --no-daemon clean assembleRelease
